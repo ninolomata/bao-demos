@@ -253,6 +253,7 @@ Build the firmware and deploy the system according to the target platform:
 
 #### RISC-V platforms:
 * [QEMU virt](platforms/qemu-riscv64-virt/README.md)
+* [Andes AE350](platforms/andes-ae350/README.md)
 
 #### RH850 platforms:
 * [RH850 U2A16](platforms/rh850-u2a16/README.md)
@@ -279,6 +280,7 @@ Build the firmware and deploy the system according to the target platform:
 | NXP S32Z270         | s32z270           | aarch32 |
 | QEMU RV64 virt      | qemu-riscv64-virt | riscv64 |
 | QEMU RV32 virt      | qemu-riscv32-virt | riscv32 |
+| Andes AE350 (AX66)  | andes-ae350       | riscv64 |
 | RH850-U2A16         | rh850-u2a16       | rh850   |
 | Infineon TC4Dx COM  | tc4dx             | tricore |
 | E3650               | e3650             | aarch32 |
@@ -310,6 +312,7 @@ Build the firmware and deploy the system according to the target platform:
 | s32z270           | x         |                |              | x                |        |                    |
 | qemu-riscv64-virt | x         | x              |              |                  | x      |                    |
 | qemu-riscv32-virt | x         | x              |              |                  |        |                    |
+| andes-ae350       | x         |                |              |                  |        |                    |
 | rh850-u2a16       | x         |                |              |                  |        |                    |
 | tc4dx             | x         |                |              |                  |        |                    |
 | e3650             | x         |                |              |                  |        |                    |
