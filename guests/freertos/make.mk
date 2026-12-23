@@ -1,6 +1,6 @@
 freertos_src:=$(wrkdir_src)/freertos
-freertos_repo:=https://github.com/bao-project/freertos-over-bao.git
-freertos_branch:=demo
+freertos_repo:=https://github.com/ninolomata/freertos-over-bao.git
+freertos_branch:=andes-ae350
 
 $(freertos_src):
 	git clone --recursive --shallow-submodules --branch $(freertos_branch) \
