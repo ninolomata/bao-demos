@@ -14,6 +14,13 @@ $(bao_uimage): $(bao_image)
 		-n "Bao Hypervisor" -d $< $(wrkdir_demo_imgs)/bao.uImage
 	gzip -c $(wrkdir_demo_imgs)/bao.uImage > $@
 
+# The board has a single UART and no usable network connection, so Linux
+# takes the UART as its console in the demos that include it. FreeRTOS, which
+# shares those demos, is then built without a console.
+ifneq ($(filter linux+freertos virtio,$(DEMO)),)
+export NO_CONSOLE:=y
+endif
+
 instructions:=$(bao_demos)/platforms/$(PLATFORM)/README.md
 
 platform: $(bao_uimage)

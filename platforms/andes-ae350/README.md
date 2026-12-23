@@ -77,4 +77,24 @@ bootm 0x1fffc0 - ${fdtcontroladdr}
 
 You should see Bao's banner followed by the output of the guests.
 
+## Demos with Linux
+
+The board has a single UART and no network connection to the host, so the
+demos that include Linux differ from the other platforms in how the guests
+are reached:
+
+* Linux, or the backend Linux in the virtio demo, owns the UART and shows its
+  console there. Log in as `root` with password `root` instead of using ssh
+  from the host.
+* FreeRTOS has no console of its own. In the linux+freertos demo it is only
+  visible through the shared memory channel (`/dev/baoipc0`). In the virtio
+  demo its output arrives at the VirtIO console of the backend.
+* In the virtio demo the two Linux frontends are reached with ssh from the
+  backend's console, over the bridge the demo's setup scripts create. The
+  scripts also try to add the nonexistent `eth0` to that bridge, which fails
+  harmlessly.
+
+The images with Linux are tens of megabytes, which takes several minutes to
+download through JTAG.
+
 <!--- instruction#end -->

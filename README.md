@@ -312,7 +312,7 @@ Build the firmware and deploy the system according to the target platform:
 | s32z270           | x         |                |              | x                |        |                    |
 | qemu-riscv64-virt | x         | x              |              |                  | x      |                    |
 | qemu-riscv32-virt | x         | x              |              |                  |        |                    |
-| andes-ae350       | x         |                |              |                  |        |                    |
+| andes-ae350       | x         | x              |              |                  |        |                    |
 | rh850-u2a16       | x         |                |              |                  |        |                    |
 | tc4dx             | x         |                |              |                  |        |                    |
 | e3650             | x         |                |              |                  |        |                    |
