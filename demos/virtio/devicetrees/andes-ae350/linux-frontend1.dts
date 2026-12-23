@@ -1,0 +1,111 @@
+/dts-v1/;
+
+/ {
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		timebase-frequency = <60000000>;
+		CPU0: cpu@0 {
+			device_type = "cpu";
+			reg = <0>;
+			status = "okay";
+			compatible = "riscv";
+			riscv,isa = "rv64imadcbvh_zicsr_zimop_zicond_zihintntl_zihintpause_zifencei_zicntr_zihpm_zicbom_zicbop_zicboz_zfa_zfh_zfbfmin_zawrs_zba_zbb_zbc_zbs_zbkb_zbkc_zbkx_zcb_zcmop_zvfh_zvbb_zvbc_zvfbfmin_zvfbfwma_zvkg_zvkned_zvknhb_zvksed_zvksh_zvkn_zvknc_zvkng_zvks_zvksc_zvksg_zvkt_smepmp_svinval_svnapot_svpbmt_smstateen_sscofpmf_smaia_ssaia_smcsrind_sscsrind_sstc_xandes_xandesvdot_xandesvqmac";
+			riscv,priv-major = <1>;
+			riscv,priv-minor = <10>;
+			riscv,cbom-block-size = <64>;
+			riscv,cboz-block-size = <64>;
+			mmu-type = "riscv,sv48";
+			clock-frequency = <60000000>;
+			i-cache-size = <0x10000>;
+			i-cache-sets = <256>;
+			i-cache-line-size = <64>;
+			i-cache-block-size = <64>;
+			d-cache-size = <0x10000>;
+			d-cache-sets = <256>;
+			d-cache-line-size = <64>;
+			d-cache-block-size = <64>;
+			CPU0_intc: interrupt-controller {
+				#address-cells = <2>;
+				#interrupt-cells = <1>;
+				interrupt-controller;
+				compatible = "riscv,cpu-intc";
+			};
+		};
+	};
+
+	memory@10000000 {
+		device_type = "memory";
+		reg = <0x0 0x10000000 0x0 0x10000000
+		       0x0 0xd1000000 0x0 0x02000000>;
+	};
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		reserved1: buffer@d1000000 {
+			compatible = "restricted-dma-pool";
+			reg = <0x0 0xd1000000 0x0 0x1000000>;
+		};
+
+		reserved2: buffer@d2000000 {
+			compatible = "restricted-dma-pool";
+			reg = <0x0 0xd2000000 0x0 0x1000000>;
+		};
+	};
+
+	soc {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		compatible = "simple-bus";
+		ranges;
+
+		aplic_s: interrupt-controller@e4408000 {
+			compatible = "riscv,aplic";
+			msi-parent = <&imsic_slevel>;
+			reg = <0x0 0xe4408000 0x0 0x8000>;
+			interrupt-controller;
+			#address-cells = <2>;
+			#interrupt-cells = <2>;
+			riscv,num-sources = <63>;
+		};
+
+		imsic_slevel: interrupt-controller@c4100000 {
+			compatible = "riscv,imsics";
+			msi-controller;
+			reg = <0x0 0xc4100000 0x0 0x1000>;
+			interrupts-extended = <&CPU0_intc 9>;
+			interrupt-controller;
+			#address-cells = <2>;
+			#interrupt-cells = <0>;
+			riscv,num-ids = <63>;
+			riscv,guest-index-bits = <0>;
+			#msi-cells = <0>;
+		};
+
+		virtio@a003e00 {
+			interrupt-parent = <&aplic_s>;
+			interrupts = <53 4>;
+			reg = <0x0 0xa003e00 0x0 0x200>;
+			compatible = "virtio,mmio";
+			memory-region = <&reserved1>;
+		};
+
+		virtio@a003c00 {
+			interrupt-parent = <&aplic_s>;
+			interrupts = <54 4>;
+			reg = <0x0 0xa003c00 0x0 0x200>;
+			compatible = "virtio,mmio";
+			memory-region = <&reserved2>;
+		};
+	};
+
+	chosen {
+		bootargs = "ip=192.168.42.16";
+	};
+};
